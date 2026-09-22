@@ -45,23 +45,23 @@ function Contact() {
   };
 
   return (
-    <div className="flex min-h-full items-center justify-center p-4 md:p-6 lg:px-10">
-      <div className="flex w-full max-w-3xl flex-col items-center gap-6 rounded-xl border border-[var(--card-border)] bg-[var(--card-background-color)] p-6 text-center shadow-[0_10px_20px_-6px_rgba(var(--primary-rgb),0.18)] md:p-10">
-        <span className="text-sm tracking-[2px] text-[var(--primary-color)] uppercase">
+    <div className="flex min-h-full items-center justify-center p-3 md:p-6 lg:px-10">
+      <div className="flex w-full max-w-3xl flex-col items-center gap-3 rounded-xl border border-[var(--card-border)] bg-[var(--card-background-color)] p-4 text-center shadow-[0_10px_20px_-6px_rgba(var(--primary-rgb),0.18)] md:gap-6 md:p-10">
+        <span className="text-xs tracking-[2px] text-[var(--primary-color)] uppercase md:text-sm">
           Contact
         </span>
 
-        <h2 className="text-xl tracking-[1px] text-white md:text-2xl">
+        <h2 className="text-lg tracking-[1px] text-white md:text-2xl">
           Have a project in mind?
         </h2>
 
-        <p className="max-w-xl text-base text-gray-400 md:text-lg">
+        <p className="max-w-xl text-sm text-gray-400 md:text-lg">
           I'm always open to discussing new projects, creative ideas, or
           opportunities to be part of your visions. Feel free to reach out
           through any of the channels below!
         </p>
 
-        <span className="inline-flex items-center gap-2 rounded-full border border-[var(--card-border)] bg-white/5 px-3 py-1 text-sm text-gray-300">
+        <span className="inline-flex items-center gap-2 rounded-full border border-[var(--card-border)] bg-white/5 px-2.5 py-1 text-xs text-gray-300 md:px-3 md:text-sm">
           <span
             aria-hidden="true"
             className="h-2 w-2 animate-pulse rounded-full bg-cyan-400 motion-reduce:animate-none"></span>
@@ -76,17 +76,17 @@ function Contact() {
                 target={channel.external ? "_blank" : undefined}
                 rel={channel.external ? "noreferrer" : undefined}
                 title={channel.label}
-                className="group flex items-center gap-4 rounded-xl border border-[var(--card-border)] bg-white/5 px-4 py-3 text-left transition-colors duration-300 hover:border-cyan-400/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400">
+                className="group flex items-center gap-4 rounded-xl border border-[var(--card-border)] bg-white/5 px-3 py-2.5 text-left transition-colors duration-300 hover:border-cyan-400/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 md:px-4 md:py-3">
                 <span
                   aria-hidden="true"
                   className="text-xl text-[var(--primary-color)]">
                   {channel.icon}
                 </span>
                 <span className="flex min-w-0 flex-col break-words">
-                  <span className="text-sm tracking-[1px] text-gray-500">
+                  <span className="text-xs tracking-[1px] text-gray-500 md:text-sm">
                     {channel.label}
                   </span>
-                  <span className="text-base text-white transition-colors group-hover:text-cyan-400">
+                  <span className="text-sm text-white transition-colors group-hover:text-cyan-400 md:text-base">
                     {channel.handle}
                   </span>
                 </span>
@@ -101,7 +101,7 @@ function Contact() {
         <button
           type="button"
           onClick={handleCopy}
-          className="rounded-full border border-[var(--card-border)] bg-white/5 px-5 py-2 text-sm tracking-[1px] text-gray-300 transition-colors duration-300 hover:border-cyan-400/40 hover:text-cyan-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400">
+          className="rounded-full border border-[var(--card-border)] bg-white/5 px-4 py-1.5 text-xs tracking-[1px] text-gray-300 transition-colors duration-300 hover:border-cyan-400/40 hover:text-cyan-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 md:px-5 md:py-2 md:text-sm">
           <span aria-live="polite">{copied ? "Copied!" : "Copy email"}</span>
         </button>
       </div>
