@@ -1,3 +1,4 @@
+import { useRef, useState } from "react";
 import aübt from "../../assets/aübt.jpg?format=webp&w=800";
 import nisaPortfolyo from "../../assets/nisaPortfolyo.jpg?format=webp&w=1200";
 import sephironOtel from "../../assets/sephironOtel.jpg?format=webp&w=1200";
@@ -7,6 +8,64 @@ import bellaVista from "../../assets/bellaVista.jpg?format=webp&w=1200";
 import styles from "./Projects.module.css";
 
 function Projects() {
+  const sliderRef = useRef(null);
+  const [isInteracting, setIsInteracting] = useState(false);
+  const dragRef = useRef({
+    pointerId: null,
+    startX: 0,
+    startScroll: 0,
+    moved: false,
+  });
+
+  // Fareyle basılı tutup sürükleme: slider duraklarken kartlar arasında gezin.
+  // Dokunmatikte bu gerekmiyor; tarayıcının yatay kaydırması (swipe) çalışıyor.
+  const handlePointerDown = (e) => {
+    setIsInteracting(true);
+    if (e.pointerType === "touch" || e.button !== 0) return;
+    const el = sliderRef.current;
+    if (!el) return;
+    dragRef.current = {
+      pointerId: e.pointerId,
+      startX: e.clientX,
+      startScroll: el.scrollLeft,
+      moved: false,
+    };
+    try {
+      el.setPointerCapture(e.pointerId);
+    } catch {
+      // Yakalama başarısızsa sürükleme yine de scroll ile çalışır
+    }
+  };
+
+  const handlePointerMove = (e) => {
+    const d = dragRef.current;
+    const el = sliderRef.current;
+    if (!el || d.pointerId === null || d.pointerId !== e.pointerId) return;
+    const dx = e.clientX - d.startX;
+    if (!d.moved && Math.abs(dx) > 4) d.moved = true;
+    if (d.moved) el.scrollLeft = d.startScroll - dx;
+  };
+
+  const endInteraction = () => {
+    const d = dragRef.current;
+    const el = sliderRef.current;
+    if (el && d.pointerId !== null && el.hasPointerCapture(d.pointerId)) {
+      el.releasePointerCapture(d.pointerId);
+    }
+    // `moved` bilinçli olarak korunur: pointerup sonrası gelen click'i
+    // engellemek için gerekiyor (aşağıdaki handleClickCapture siliyor).
+    dragRef.current = { ...d, pointerId: null };
+    setIsInteracting(false);
+  };
+
+  // Sürükleyerek "View Demo" linkine yanlışlıkla basılmasın.
+  const handleClickCapture = (e) => {
+    if (!dragRef.current.moved) return;
+    e.preventDefault();
+    e.stopPropagation();
+    dragRef.current.moved = false;
+  };
+
   const projects = [
     {
       image: aübt,
@@ -54,7 +113,16 @@ function Projects() {
 
   return (
     <div className="flex min-h-full flex-col justify-center p-4 md:p-6 lg:px-10">
-      <div className={styles.slider}>
+      <div
+        ref={sliderRef}
+        className={`no-scrollbar ${styles.slider} ${
+          isInteracting ? styles.sliderActive : ""
+        }`}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={endInteraction}
+        onPointerCancel={endInteraction}
+        onClickCapture={handleClickCapture}>
         <div className={styles.track}>
           {[...projects, ...projects].map((project, index) => (
             <div key={index} className={styles.slide}>

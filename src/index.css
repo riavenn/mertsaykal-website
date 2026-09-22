@@ -14,7 +14,8 @@
   --shadow-color: #6D86A6;
 }
 
-/* Tek satıra sığmayan alt navigasyon: yatay kaydırılır, scrollbar gizlenir */
+/* Yatay kaydırılan alanlarda (proje slider'ı) scrollbar gizli kalsın;
+   kaydırma fare sürükleme / parmak swipe ile yapılır */
 .no-scrollbar {
   scrollbar-width: none;
 }

@@ -1,5 +1,8 @@
 .slider {
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  cursor: grab;
   padding: 0.75rem 0;
   margin: -0.75rem 0;
   -webkit-mask-image: linear-gradient(
@@ -16,6 +19,17 @@
     black 94%,
     transparent
   );
+}
+
+/* Basılı tutup sürükluyken: imleç değişsin, metin seçimi başlamasın,
+   marquee de duraklasın (fare zaten üzerindeyken hover da duraklatır) */
+.sliderActive {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.sliderActive .track {
+  animation-play-state: paused;
 }
 
 .track {
@@ -72,11 +86,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  /* Animasyon durunca da kalan kartlara elle ulaşılabilsin */
-  .slider {
-    overflow-x: auto;
-  }
-
+  /* Animasyon durur; kullanıcı scroll/sürüklemeyle tüm kartlara ulaşır */
   .track {
     animation: none;
   }
