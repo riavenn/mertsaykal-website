@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Analytics } from "@vercel/analytics/react";
 import Header from "./components/Header/Header";
 import Skills from "./components/Skills/Skills";
@@ -8,11 +8,11 @@ import Contact from "./components/Contact/Contact";
 import styles from "./App.module.css";
 
 const SECTIONS = [
-  { id: "about", label: "About" },
-  { id: "skills", label: "Skills & Technologies" },
-  { id: "timeline", label: "Education & Experience" },
-  { id: "projects", label: "Featured Projects" },
-  { id: "contact", label: "Get in Touch" },
+  { id: "about", label: "About", shortLabel: "About" },
+  { id: "skills", label: "Skills & Technologies", shortLabel: "Skills" },
+  { id: "timeline", label: "Education & Experience", shortLabel: "Education" },
+  { id: "projects", label: "Featured Projects", shortLabel: "Projects" },
+  { id: "contact", label: "Get in Touch", shortLabel: "Contact" },
 ];
 
 const SECTION_IDS = SECTIONS.map((section) => section.id);
@@ -24,7 +24,6 @@ function getSectionFromLocation() {
 
 function App() {
   const [activeSection, setActiveSection] = useState(getSectionFromLocation);
-  const activeTabRef = useRef(null);
 
   // URL hash'i değişirse (geri/ileri tuşu, manuel düzenleme) sekmeyi güncelle.
   useEffect(() => {
@@ -38,18 +37,6 @@ function App() {
       window.removeEventListener("hashchange", handleLocationChange);
     };
   }, []);
-
-  // Navigasyon tek satıra sığmıyorsa (mobil) aktif sekmeyi görünür alana ortala.
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    activeTabRef.current?.scrollIntoView({
-      behavior: prefersReducedMotion ? "auto" : "smooth",
-      block: "nearest",
-      inline: "center",
-    });
-  }, [activeSection]);
 
   const selectSection = (sectionId) => {
     setActiveSection(sectionId);
@@ -78,29 +65,30 @@ function App() {
       </section>
 
       <nav className="shrink-0 bg-[#0D0D0D]">
-        <div className="no-scrollbar overflow-x-auto px-4 md:px-6 lg:px-10">
+        <div className="px-4 md:px-6 lg:px-10">
           <div
             role="tablist"
             aria-label="Sections"
-            className="mx-auto flex w-max flex-nowrap items-stretch gap-1 md:gap-2">
+            className="flex flex-wrap items-stretch justify-center gap-0.5 md:gap-1 lg:gap-2">
             {SECTIONS.map((section) => {
               const isActive = activeSection === section.id;
               return (
                 <button
                   key={section.id}
-                  ref={isActive ? activeTabRef : undefined}
                   type="button"
                   role="tab"
                   id={`tab-${section.id}`}
                   aria-selected={isActive}
                   aria-controls={`panel-${section.id}`}
                   onClick={() => selectSection(section.id)}
-                  className={`border-b-2 px-3 py-3 text-sm tracking-[1px] transition-colors duration-300 md:text-base ${
+                  className={`border-b-2 px-2 py-3.5 text-xs tracking-[1px] transition-colors duration-300 md:px-2.5 md:py-3 md:text-sm lg:px-3 lg:text-base ${
                     isActive
                       ? "border-cyan-400 text-cyan-400"
                       : "border-white/15 text-gray-400 hover:border-white/40 hover:text-white"
                   }`}>
-                  {section.label}
+                  {/* Mobilde kısa etiket: beş sekme tek satıra sığsın */}
+                  <span className="md:hidden">{section.shortLabel}</span>
+                  <span className="hidden md:inline">{section.label}</span>
                 </button>
               );
             })}
