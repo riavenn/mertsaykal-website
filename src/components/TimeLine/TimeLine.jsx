@@ -1,79 +1,92 @@
-import { FaCircle } from "react-icons/fa";
+import { FaGraduationCap, FaBriefcase } from "react-icons/fa";
+import styles from "./TimeLine.module.css";
+
+const timelineItems = [
+  {
+    type: "Education",
+    icon: <FaGraduationCap />,
+    title: "Akdeniz University",
+    subtitle: "Management Information Systems",
+    period: "September 2020 - June 2025",
+    note: "GPA: 3.45",
+    description:
+      "Graduated with a strong academic foundation in Management Information Systems. Alongside my studies, I spent 3.5 years as a key member and Department Coordinator of the Computer Club, developing core competencies in leadership, team collaboration, and organizational planning. During this period, I actively specialized in front-end web development through practical projects.",
+  },
+  {
+    type: "Experience",
+    icon: <FaBriefcase />,
+    title: "Teknodev",
+    subtitle: "Front-End Developer Intern",
+    period: "Feb 2025 - May 2025",
+    description:
+      "Worked on the development of an innovative, AI-driven website generator during my front-end engineering internship. Designed and implemented scalable, responsive components focused on seamless user experience. Collaborated through regular code reviews and testing phases, strengthening best practices in web architecture and code reliability.",
+  },
+  {
+    type: "Experience",
+    icon: <FaBriefcase />,
+    title: "Freelancer",
+    subtitle: "Front-End Developer",
+    period: "June 2025 - Present",
+    current: true,
+    description:
+      "Dedicated my post-internship period to independent web development projects, refining my skills in modern front-end technologies and UI/UX best practices. Embraced emerging AI tools to optimize software architecture and streamline building processes, consistently delivering scalable and responsive solutions.",
+  },
+];
 
 function TimeLine() {
-  const education = (
-    <div className="flex flex-col gap-2 w-50 md:w-100">
-      <div className="text-[var(--primary-color)] mb-1">Education</div>
-      <div className="text-md md:text-lg">Akdeniz University</div>
-      <div className="text-sm md:text-md md:wd-100">
-        Management Information Systems
-      </div>
-      <div className="text-sm italic">September 2020 - June 2025</div>
-      <div className="text-sm italic">GNO: 3.45</div>
-    </div>
-  );
-
-  const intership = (
-    <div className="flex flex-col gap-2 w-50 md:w-100">
-      <div className="text-[var(--primary-color)] mb-1">Experience</div>
-      <div className="text-md md:text-lg">Teknodev</div>
-      <div className="text-sm md:text-md">Front-End Developer Intern</div>
-      <div className="text-sm italic">Feb 2025 - May 2025</div>
-    </div>
-  );
-
-  const freelance = (
-    <div className="flex flex-col gap-2 w-50 md:w-100">
-      <div className="text-[var(--primary-color)] mb-1">Experience</div>
-      <div className="text-md md:text-lg">Freelancer</div>
-      <div className="text-sm md:text-md">Front-End Developer</div>
-      <div className="text-sm italic">June 2025 - Present</div>
-    </div>
-  );
-
-  const timeLineText = (
-    <span className="">
-      <span className="text-cyan-400">{"< "}</span>
-      <span className="bg-gradient-to-r from-white to-cyan-400 bg-clip-text text-transparent">
-        Education & Experiences
-      </span>
-      <span className="text-cyan-400">{" />"}</span>
-    </span>
-  );
-
   return (
-    <div className="p-10 mt-10 md:pb-30">
-      <div className="text-xl md:text-4xl md:text-center mb-10 tracking-[1px] md:tracking-[5px]">
-        {timeLineText}
-      </div>
-      <div className="flex items-center md:justify-center ">
-        <div className="bg-gray-800 h-175 md:h-150 w-1 relative">
-          <div className="">
-            <div className="text-white text-xl absolute left-1/2 -translate-x-1/2 ">
-              <FaCircle />
-            </div>
-            <div className="flex items-center text-white text-xl md:w-100 h-fit absolute left-10 shadow-lg shadow-cyan-400 p-5 rounded-lg bg-[var(--card-background-color)]">
-              {education}
-            </div>
-          </div>
-          <div className="absolute top-[40%]">
-            <div className="text-white text-xl absolute left-1/2 -translate-x-1/2">
-              <FaCircle />
-            </div>
-            <div className="flex items-center text-white text-xl md:w-100 h-fit absolute left-10 md:-left-110 shadow-lg shadow-cyan-400 p-5 rounded-lg bg-[var(--card-background-color)]">
-              {intership}
-            </div>
-          </div>
-          <div className="absolute top-[80%]">
-            <div className="text-white text-xl absolute left-1/2 -translate-x-1/2 ">
-              <FaCircle />
-            </div>
-            <div className="flex items-center text-white text-xl md:w-100 h-fit absolute left-10 shadow-lg shadow-cyan-400 p-5 rounded-lg bg-[var(--card-background-color)]">
-              {freelance}
-            </div>
-          </div>
-        </div>
-      </div>
+    <div className="flex min-h-full flex-col justify-center p-4 md:p-6 lg:px-10">
+      <ol className={`${styles.timeline} mx-auto w-full max-w-6xl`}>
+        {timelineItems.map((item) => (
+          <li key={item.title} className={styles.item}>
+            <article
+              className={`${styles.card} ${
+                item.type === "Education"
+                  ? styles.cardEducation
+                  : styles.cardExperience
+              }`}>
+              <div className="md:grid md:grid-cols-[1fr_1.1fr] md:items-start md:gap-6">
+                <div className="flex flex-col">
+                  <div className="mb-1 flex items-center gap-2 text-sm tracking-[1px]">
+                    <span
+                      aria-hidden="true"
+                      className="text-[var(--primary-color)]">
+                      {item.icon}
+                    </span>
+                    <span className="text-[var(--primary-color)]">
+                      {item.type}
+                    </span>
+                  </div>
+                  <div className="text-base tracking-[2px] text-white md:text-lg">
+                    {item.title}
+                  </div>
+                  <div className="text-sm text-gray-300">{item.subtitle}</div>
+                  <div
+                    className={`text-sm ${
+                      item.current
+                        ? "font-medium not-italic text-cyan-400"
+                        : "italic text-gray-400"
+                    }`}>
+                    {item.period}
+                    {item.current && (
+                      <span className="ml-2 inline-block h-2 w-2 animate-pulse rounded-full bg-cyan-400 align-middle motion-reduce:animate-none" />
+                    )}
+                  </div>
+                  {item.note && (
+                    <div className="text-sm text-[var(--primary-color)]">
+                      {item.note}
+                    </div>
+                  )}
+                </div>
+
+                <p className="mt-3 border-t border-white/10 pt-3 text-base leading-relaxed text-gray-400 md:mt-0 md:border-t-0 md:border-l md:pl-6">
+                  {item.description}
+                </p>
+              </div>
+            </article>
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }
