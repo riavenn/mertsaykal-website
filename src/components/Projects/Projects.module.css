@@ -1,0 +1,91 @@
+.slider {
+  overflow: hidden;
+  padding: 0.75rem 0;
+  margin: -0.75rem 0;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 6%,
+    black 94%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 6%,
+    black 94%,
+    transparent
+  );
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: scroll-x 60s linear infinite;
+}
+
+.slider:hover .track {
+  animation-play-state: paused;
+}
+
+.slide {
+  flex: 0 0 auto;
+  width: 23rem;
+  margin-right: 1rem;
+}
+
+.slide > * {
+  height: 100%;
+}
+
+/* Kart kaldırılması sadece gerçek farede; dokunmatikte yapışan hover olmasın */
+.cardLift {
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cardLift:hover {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes scroll-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (min-width: 768px) {
+  .slide {
+    width: 30rem;
+  }
+}
+
+/* Çok dar ekranlarda kart görünür alana sığsın, sonraki kart gözükür kalsın */
+@media (max-width: 480px) {
+  .slide {
+    width: 17rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Animasyon durunca da kalan kartlara elle ulaşılabilsin */
+  .slider {
+    overflow-x: auto;
+  }
+
+  .track {
+    animation: none;
+  }
+
+  .cardLift {
+    transition: none;
+  }
+
+  .cardLift:hover {
+    transform: none;
+  }
+}

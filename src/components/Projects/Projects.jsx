@@ -1,21 +1,12 @@
-import aübt from "../../assets/aübt.jpg?as=webp&width=800";
-import nisaPortfolyo from "../../assets/nisaPortfolyo.jpg?as=webp&width=800";
-import sephironOtel from "../../assets/sephironOtel.jpg?as=webp&width=800";
-import nismedKlinik from "../../assets/nismedKlinik.jpg?as=webp&width=800";
-import adaletHukuk from "../../assets/adaletHukuk.jpg?as=webp&width=800";
-import bellaVista from "../../assets/bellaVista.jpg?as=webp&width=800";
+import aübt from "../../assets/aübt.jpg?format=webp&w=800";
+import nisaPortfolyo from "../../assets/nisaPortfolyo.jpg?format=webp&w=1200";
+import sephironOtel from "../../assets/sephironOtel.jpg?format=webp&w=1200";
+import nismedKlinik from "../../assets/nismedKlinik.jpg?format=webp&w=1200";
+import adaletHukuk from "../../assets/adaletHukuk.jpg?format=webp&w=1200";
+import bellaVista from "../../assets/bellaVista.jpg?format=webp&w=1200";
+import styles from "./Projects.module.css";
 
 function Projects() {
-  const projectsText = (
-    <span className="">
-      <span className="text-cyan-400">{"< "}</span>
-      <span className="bg-gradient-to-r from-white to-cyan-400 bg-clip-text text-transparent">
-        Featured Projects
-      </span>
-      <span className="text-cyan-400">{" />"}</span>
-    </span>
-  );
-
   const projects = [
     {
       image: aübt,
@@ -62,42 +53,44 @@ function Projects() {
   ];
 
   return (
-    <div className="p-10 mt-10 md:pt-30 lg:px-30">
-      <div className="text-xl md:text-4xl md:text-center mb-10 tracking-[1px] md:tracking-[5px]">
-        {projectsText}
-      </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {projects.map((project, index) => (
-          <div
-            key={index}
-            className="flex flex-col p-1 bg-[var(--card-background-color)] text-white border-1 border-[var(--dark-blue)] rounded-xl shadow-cyan-400 shadow-md hover:-translate-y-2.5 transition-translate duration-500">
-            <div className="w-full h-full overflow-hidden rounded-xl">
-              <img
-                src={project.image}
-                alt={project.title}
-                className="w-full h-full object-cover p-5 rounded-4xl"
-                loading="lazy"
-              />
+    <div className="flex min-h-full flex-col justify-center p-4 md:p-6 lg:px-10">
+      <div className={styles.slider}>
+        <div className={styles.track}>
+          {[...projects, ...projects].map((project, index) => (
+            <div key={index} className={styles.slide}>
+              <div
+                className={`flex flex-col rounded-xl bg-[var(--card-background-color)] p-1 text-white shadow-md shadow-cyan-400 ${styles.cardLift}`}>
+                <div className="aspect-[4/3] w-full overflow-hidden rounded-xl">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="h-full w-full rounded-xl object-cover p-2"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div className="flex flex-col gap-1 px-4 pb-4 pt-3">
+                  <div className="w-fit tracking-[2px] text-white">
+                    {project.title}
+                  </div>
+                  <div className="text-sm text-gray-400">
+                    {project.description}
+                  </div>
+                  <div className="flex flex-col">
+                    <a
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex w-40 items-center rounded-lg transition-colors duration-300 hover:text-cyan-400">
+                      View Demo
+                    </a>
+                    <div className="h-[1px] w-30 bg-gray-400"></div>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div className="px-4 pb-4 flex flex-col gap-2">
-              <div className="text-white w-fit tracking-[2px]">
-                {project.title}
-              </div>
-              <div className="text-gray-400 min-h-30">
-                {project.description}
-              </div>
-              <div className="flex flex-col">
-                <a
-                  href={project.demoUrl}
-                  target="_blank"
-                  className="flex items-center w-40 rounded-lg hover:text-cyan-400 transition-text duration-300">
-                  View Demo
-                </a>
-                <div className="bg-gray-400 h-[1px] w-30"></div>
-              </div>
-            </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </div>
   );
