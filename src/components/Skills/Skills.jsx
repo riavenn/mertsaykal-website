@@ -9,77 +9,49 @@ import {
 import { IoLogoJavascript } from "react-icons/io5";
 import { SiTypescript } from "react-icons/si";
 import { RiTailwindCssFill } from "react-icons/ri";
-import styles from "../Skills/Skills.module.css";
+import styles from "./Skills.module.css";
+
+const skills = [
+  // Languages
+  { skill: "HTML", icon: <FaHtml5 />, color: "#e34f26" },
+  { skill: "CSS", icon: <FaCss3 />, color: "#1572b6" },
+  { skill: "JavaScript", icon: <IoLogoJavascript />, color: "#f7df1e" },
+  { skill: "TypeScript", icon: <SiTypescript />, color: "#3178c6" },
+  // Framework / styling
+  { skill: "React", icon: <FaReact />, color: "#61dafb" },
+  { skill: "Tailwind CSS", icon: <RiTailwindCssFill />, color: "#06b6d4" },
+  { skill: "Bootstrap", icon: <FaBootstrap />, color: "#7952b3" },
+  // Tools
+  { skill: "Git", icon: <FaGitAlt />, color: "#f05032" },
+  { skill: "GitHub", icon: <FaGithub />, color: "#e0e6ed" },
+];
+
+const LAST_SKILL_INDEX = skills.length - 1;
 
 function Skills() {
-  const skills = [
-    {
-      skill: "HTML",
-      icon: <FaHtml5 />,
-    },
-    {
-      skill: "CSS",
-      icon: <FaCss3 />,
-    },
-    {
-      skill: "Bootstrap",
-      icon: <FaBootstrap />,
-    },
-    {
-      skill: "JavaScript",
-      icon: <IoLogoJavascript />,
-    },
-    {
-      skill: "TypeScript",
-      icon: <SiTypescript />,
-    },
-    {
-      skill: "React",
-      icon: <FaReact />,
-    },
-    {
-      skill: "Git",
-      icon: <FaGitAlt />,
-    },
-    {
-      skill: "Github",
-      icon: <FaGithub />,
-    },
-    {
-      skill: "Tailwind CSS",
-      icon: <RiTailwindCssFill />,
-    },
-  ];
-
-  const skillText = (
-    <span className="">
-      <span className="text-cyan-400">{"< "}</span>
-      <span className="bg-gradient-to-r from-white to-cyan-400 bg-clip-text text-transparent">
-        Skills & Technologies
-      </span>
-      <span className="text-cyan-400">{" />"}</span>
-    </span>
-  );
-
   return (
-    <div className="p-10 md:pt-30 md:px-30">
-      <div className="text-xl md:text-4xl md:text-center mb-10 tracking-[1px] md:tracking-[5px]">
-        {skillText}
-      </div>
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-10 items-center justify-center bg-[--card-background-color]">
+    <div className="flex min-h-full flex-col justify-center p-4 md:p-6 lg:px-10">
+      <ul className="mx-auto grid w-full max-w-5xl grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 md:gap-8">
         {skills.map((skill, index) => (
-          <div key={index} className={styles.animatedBorderCard}>
-            <div className="flex flex-col items-center gap-2 md:gap-4 p-5 z-10">
-              <div className="text-xl md:text-2xl text-[var(--tertiary-color)]">
+          <li
+            key={skill.skill}
+            className={`${styles.animatedBorderCard} ${
+              index === LAST_SKILL_INDEX ? styles.centerOrphan : ""
+            }`}>
+            <div className="flex flex-col items-center gap-2 p-3 md:gap-3 md:p-5">
+              <span
+                aria-hidden="true"
+                className="text-3xl leading-none md:text-4xl"
+                style={{ color: skill.color }}>
                 {skill.icon}
-              </div>
-              <div className="text-xl text-center md:text-2xl text-white">
+              </span>
+              <span className="text-center text-base text-white md:text-lg lg:text-xl">
                 {skill.skill}
-              </div>
+              </span>
             </div>
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }
