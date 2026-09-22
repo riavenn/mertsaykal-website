@@ -1,18 +1,109 @@
-import SocialLinks from "../SocialLinks/SocialLinks";
+import { useState } from "react";
+import { FaLinkedinIn, FaGithub } from "react-icons/fa";
+import { IoMdMail } from "react-icons/io";
+
+const EMAIL = "mertsaykal0606@gmail.com";
+
+const channels = [
+  {
+    key: "email",
+    icon: <IoMdMail />,
+    label: "Email",
+    handle: EMAIL,
+    href: `mailto:${EMAIL}?subject=Project%20inquiry`,
+    external: false,
+  },
+  {
+    key: "linkedin",
+    icon: <FaLinkedinIn />,
+    label: "LinkedIn",
+    handle: "in/mert-saykal",
+    href: "https://www.linkedin.com/in/mert-saykal/",
+    external: true,
+  },
+  {
+    key: "github",
+    icon: <FaGithub />,
+    label: "GitHub",
+    handle: "riavenn",
+    href: "https://github.com/riavenn",
+    external: true,
+  },
+];
 
 function Contact() {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Pano erişimi yoksa sessizce geç (link zaten e-postayı açıyor)
+    }
+  };
+
   return (
-    <div className="p-10 md:pt-30 md:px-30 flex justify-center">
-      <div className="flex flex-col md:w-250 p-10 gap-5 items-center shadow-lg shadow-cyan-400 bg-[var(--card-background-color)] rounded-lg">
-        <div className="text-2xl md:text-4xl text-center bg-gradient-to-r from-cyan-400 to-white bg-clip-text text-transparent">
-          GET IN TOUCH
-        </div>
-        <div className="text-md md:text-lg text-white text-center md:w-100">
+    <div className="flex min-h-full items-center justify-center p-4 md:p-6 lg:px-10">
+      <div className="flex w-full max-w-3xl flex-col items-center gap-6 rounded-xl border border-[var(--card-border)] bg-[var(--card-background-color)] p-6 text-center shadow-[0_10px_20px_-6px_rgba(var(--primary-rgb),0.18)] md:p-10">
+        <span className="text-sm tracking-[2px] text-[var(--primary-color)] uppercase">
+          Contact
+        </span>
+
+        <h2 className="text-xl tracking-[1px] text-white md:text-2xl">
+          Have a project in mind?
+        </h2>
+
+        <p className="max-w-xl text-base text-gray-400 md:text-lg">
           I'm always open to discussing new projects, creative ideas, or
           opportunities to be part of your visions. Feel free to reach out
           through any of the channels below!
-        </div>
-        <SocialLinks />
+        </p>
+
+        <span className="inline-flex items-center gap-2 rounded-full border border-[var(--card-border)] bg-white/5 px-3 py-1 text-sm text-gray-300">
+          <span
+            aria-hidden="true"
+            className="h-2 w-2 animate-pulse rounded-full bg-cyan-400 motion-reduce:animate-none"></span>
+          Available for new projects
+        </span>
+
+        <ul className="flex w-full max-w-md flex-col gap-3">
+          {channels.map((channel) => (
+            <li key={channel.key}>
+              <a
+                href={channel.href}
+                target={channel.external ? "_blank" : undefined}
+                rel={channel.external ? "noreferrer" : undefined}
+                title={channel.label}
+                className="group flex items-center gap-4 rounded-xl border border-[var(--card-border)] bg-white/5 px-4 py-3 text-left transition-colors duration-300 hover:border-cyan-400/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400">
+                <span
+                  aria-hidden="true"
+                  className="text-xl text-[var(--primary-color)]">
+                  {channel.icon}
+                </span>
+                <span className="flex min-w-0 flex-col break-words">
+                  <span className="text-sm tracking-[1px] text-gray-500">
+                    {channel.label}
+                  </span>
+                  <span className="text-base text-white transition-colors group-hover:text-cyan-400">
+                    {channel.handle}
+                  </span>
+                </span>
+                <span aria-hidden="true" className="ml-auto text-gray-500 transition-colors group-hover:text-cyan-400">
+                  →
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <button
+          type="button"
+          onClick={handleCopy}
+          className="rounded-full border border-[var(--card-border)] bg-white/5 px-5 py-2 text-sm tracking-[1px] text-gray-300 transition-colors duration-300 hover:border-cyan-400/40 hover:text-cyan-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400">
+          <span aria-live="polite">{copied ? "Copied!" : "Copy email"}</span>
+        </button>
       </div>
     </div>
   );
